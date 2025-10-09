@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>会社新規作成テスト</title>
+</head>
+<body>
+    <h1>会社新規作成テスト</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label for="{{ form.name.id_for_label }}">{{ form.name.label }}:</label>
+            {{ form.name }}
+        </p>
+        <p>
+            <label for="{{ form.sector.id_for_label }}">{{ form.sector.label }}:</label>
+            {{ form.sector }}
+        </p>
+        <!-- company_descriptionとdescriptionフィールドは除外（確認画面でのみ編集） -->
+        <button type="submit">作成</button>
+    </form>
+</body>
+</html>

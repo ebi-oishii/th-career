@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ユーザー登録テスト</title>
+</head>
+<body>
+    <h1>ユーザー登録テスト</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label for="{{ form.username.id_for_label }}">ユーザー名:</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                <div style="color: red;">{{ form.username.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="{{ form.email.id_for_label }}">メールアドレス:</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div style="color: red;">{{ form.email.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="{{ form.password.id_for_label }}">パスワード:</label>
+            {{ form.password }}
+            {% if form.password.errors %}
+                <div style="color: red;">{{ form.password.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="{{ form.academic_degree.id_for_label }}">学歴:</label>
+            {{ form.academic_degree }}
+            {% if form.academic_degree.errors %}
+                <div style="color: red;">{{ form.academic_degree.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="{{ form.lab.id_for_label }}">研究室:</label>
+            {{ form.lab }}
+            {% if form.lab.errors %}
+                <div style="color: red;">{{ form.lab.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <button type="submit">登録</button>
+        </div>
+        
+        {% if form.non_field_errors %}
+            <div style="color: red;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+    </form>
+</body>
+</html>

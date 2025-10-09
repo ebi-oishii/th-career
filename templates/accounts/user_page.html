@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ユーザーページ</title>
+    </head>
+    <body>
+        <h1>ユーザーページ</h1>
+        {% if user.is_authenticated %}
+            <p>ユーザー名: {{ user.username }}</p>
+            <p>メールアドレス: {{ user.email }}</p>
+            {% for tag in user.tags.all %}
+                <p>タグ: {{ tag.name }}</p>
+            {% endfor %}
+            <a href="{% url 'accounts:logout' %}">ログアウト</a>
+            <a href="{% url 'accounts:add_tag' %}">タグ追加</a>
+        {% else %}
+            <p>ログインしていません</p>
+            <a href="{% url 'accounts:login' %}">ログイン</a>
+        {% endif %}
+    </body>
+</html>

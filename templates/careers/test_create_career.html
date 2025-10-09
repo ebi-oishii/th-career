@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>キャリア新規作成テスト</title>
+</head>
+<body>
+    <h1>キャリア新規作成テスト</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label for="{{ form.title.id_for_label }}">{{ form.title.label }}:</label>
+            {{ form.title }}
+        </p>
+        <p>
+            <label for="{{ form.location.id_for_label }}">{{ form.location.label }}:</label>
+            {{ form.location }}
+        </p>
+        <p>
+            <label for="{{ form.salary_range.id_for_label }}">{{ form.salary_range.label }}:</label>
+            {{ form.salary_range }}
+        </p>
+        <p>
+            <label for="{{ form.requirements.id_for_label }}">{{ form.requirements.label }}:</label>
+            {{ form.requirements }}
+        </p>
+        <!-- job_descriptionとdescriptionフィールドは除外（確認画面でのみ編集） -->
+        <button type="submit">作成</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>大学登録</title>
+    </head>
+    <body>
+        <h1>大学登録</h1>
+        {% if user.is_authorized_editor %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">登録</button>
+            </form>
+        {% else %}
+            <p>権限がありません。大学情報を登録・更新したい場合は管理者にお問い合わせください。</p>
+            <a href="{% url 'accounts:user_page' %}">ユーザーページ</a>
+        {% endif %}
+    </body>
+</html>
