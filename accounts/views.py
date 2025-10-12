@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.generic import CreateView, ListView, FormView, DetailView, TemplateView
 from django.urls import reverse_lazy
 from .models import Tag, University, Lab, User
-from .forms import AddTagForm, UniversityForm, LabForm, UserRegisterForm, LoginForm
+from .forms import AddTagForm, UniversityForm, LabForm, UserRegisterForm, LoginForm, UserCareerForm
 from django.contrib.auth import logout
 from django.views import View
 from django.contrib.auth import login
@@ -113,6 +113,19 @@ class UserPageView(TemplateView):
         context['user'] = self.request.user
         return context
 
-
 user_page_view = UserPageView.as_view()
+
+
+class AddCareerView(CreateView):
+    template_name = 'accounts/add_career.html'
+    form_class = UserCareerForm
+    
+    def form_valid(self, form):
+        if not self.request.POST.get("confirm"):
+            context = self.get_context_data(form=form)
+            return render(self.request, "careers/confirm_add_career.html", context)
+        
+        super().form_valid(form)
+
+add_career_view = AddCareerView.as_view()
 

@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from .models import Tag, University, Lab, User
+from .models import Tag, University, Lab, User, UserCareer
 
 class AddTagForm(forms.ModelForm):
     class Meta:
@@ -18,6 +18,11 @@ class LabForm(forms.ModelForm):
         model = Lab
         fields = ['name', 'university']
 
+
+class UserCareerForm(forms.ModelForm):
+    class Meta:
+        model = UserCareer
+        fields = ['career', 'rate']
 
 class UserRegisterForm(UserCreationForm):
     university = forms.ModelChoiceField(queryset=University.objects.all(), label="大学名", empty_label="大学を選択")

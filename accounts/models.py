@@ -1,7 +1,7 @@
 from django.db import models
 import uuid
 from django.contrib.auth.models import AbstractUser
-from careers.models import Company
+from careers.models import Company, Career
 # Create your models here.
 
 ACADEMIC_DEGREE_CHOICES = [
@@ -62,6 +62,12 @@ class Lab(models.Model):
         return self.name
 
 
+class UserCareer(models.Model):
+    career = models.ForeignKey(Career, on_delete=models.CASCADE, verbose_name="キャリア")
+    #評価項目を入れる
+    rate = models.IntegerField(verbose_name="評価")
+
+
 class User(AbstractUser):
     user_id = models.UUIDField(verbose_name="ユーザーID", default=uuid.uuid4, editable=False, primary_key=True)
     lab = models.ForeignKey(Lab, on_delete=models.CASCADE, verbose_name="研究室", blank=True, null=True)
@@ -69,8 +75,10 @@ class User(AbstractUser):
     major = models.CharField(verbose_name="専攻", max_length=100, blank=True, null=True)
     is_graduated = models.BooleanField(verbose_name="卒業済み", default=False)
     job_finding_status = models.CharField(verbose_name="就職活動状況", choices=JOB_FINDING_STATUS_CHOICES, max_length=100, blank=True, null=True)
-    employment_company = models.ManyToManyField(Company, blank=True, verbose_name="就職先")
+    employment_company = models.ForeignKey(Company, blank=True, verbose_name="就職先")
+    
     tags = models.ManyToManyField(Tag, blank=True, verbose_name="タグ")
+    careers = models.ManyToManyField(UserCareer, blank=True, verbose_name="登録キャリア")
 
     is_authorized_editor = models.BooleanField(verbose_name="承認済みエディター", default=False)
     created_at = models.DateTimeField(auto_now_add=True)
