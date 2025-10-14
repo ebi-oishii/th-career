@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>大学詳細</title>
+    </head>
+    <body>
+        <h1>大学詳細</h1>
+        <p>大学名: {{ object.name }}</p>
+        <p>登録ユーザー数： {{ object.user_set.count }}</p>
+        <p>研究室一覧</p>
+        {% if not object.lab_set.all %}
+        <p>研究室がありません</p>
+        {% endif %}
+        {% for labo in object.lab_set.all %}
+        <p>研究室名: {{ labo.name }}</p>
+        {% endfor %}
+        <p>研究室登録: <a href="{% url 'accounts:register_lab' %}">研究室登録</a></p>
+    </body>
+</html>

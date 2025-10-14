@@ -1,21 +1,8 @@
 from django.contrib import admin
 
 # Register your models here.
-from .models import Career, Company, Tag
+from .models import Company, Tag
 
-class CareerAdmin(admin.ModelAdmin):
-    list_display = (
-        'career_id',
-        'title',
-        'location',
-        'salary_range',
-        'job_description',
-        'requirements',
-        'created_at',
-        'updated_at',
-    )
-    search_fields = ('title', 'location', 'salary_range')
-    list_filter = ('location', 'created_at', 'updated_at')
 
 @admin.register(Company)
 class CompanyAdmin(admin.ModelAdmin):
@@ -52,5 +39,3 @@ class TagAdmin(admin.ModelAdmin):
             'classes': ('collapse',)
         }),
     )
-
-admin.site.register(Career, CareerAdmin)

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会社詳細</title>
+</head>
+<body>
+    <h1>会社詳細</h1>
+    <h2>{{ company.name }}</h2>
+    <p>{{ company.description }}</p>
+    <p>{{ average_rate }}</p>
+    <h3>キャリア</h3>
+    <p>登録件数：{{ total_careers }}件</p>
+    <ul>
+        {% for career in careers %}
+            <li>{{ career.user.username }}</li>
+        {% endfor %}
+    </ul>
+    <h3>キャリアタグ</h3>
+    <ul>
+        {% for career_tag in career_tags_with_counts %}
+            <li>{{ career_tag.name }} ({{ career_tag.count }})</li>
+        {% endfor %}
+    </ul>
+    <h3>平均評価</h3>
+    <p>{{ average_rate }}</p>
+    <h3>総エントリー数</h3>
+    <p>{{ entry_num }}</p>
+    <h3>総内定数</h3>
+    <p>{{ accepted_num }}</p>
+    <h3>内定率</h3>
+    <p>{{ acceptance_rate }}%</p>
+
+</body>
+</html>

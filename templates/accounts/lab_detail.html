@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>研究室詳細</title>
+    </head>
+    <body>
+        <h1>研究室詳細</h1>
+        <p>研究室名: {{ object.name }}</p>
+        <p>大学: {{ object.university.name }}</p>
+        <p>登録されたユーザー数: {{ object.user_set.count }}</p>
+        <p>登録された就職活動数: {{ career_count }}</p>
+        {% if careers %}
+            {% for career in careers %}
+                <p>就職活動: {{ career.company.name }}</p>
+            {% endfor %}
+        {% else %}
+            <p>就職活動がありません</p>
+        {% endif %}
+        <p>研究室登録: <a href="{% url 'accounts:register_lab' %}">研究室登録</a></p>
+    </body>
+</html>
